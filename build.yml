@@ -1,0 +1,50 @@
+name: Build FT Helper Cosmic
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Validate mod metadata
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          metadata = json.loads(Path("src/main/resources/fabric.mod.json").read_text())
+          assert metadata["id"] == "ft_helper_cosmic"
+          assert metadata["environment"] == "client"
+          assert "client" in metadata["entrypoints"]
+          print("fabric.mod.json: OK")
+          PY
+
+      - name: Set up Gradle 9.2.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.1'
+
+      - name: Build mod
+        run: gradle --no-daemon clean build
+
+      - name: Upload JAR artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: FT-Helper-Cosmic-${{ github.sha }}
+          path: |
+            build/libs/*.jar
+          if-no-files-found: error
