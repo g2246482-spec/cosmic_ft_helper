@@ -11,6 +11,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -26,7 +27,7 @@ public final class FTHelperCosmic implements ClientModInitializer {
                 Identifier.fromNamespaceAndPath(MOD_ID, "main"));
         openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.ft_helper_cosmic.open_menu", InputConstants.Type.KEYSYM,
-                InputConstants.KEY_RIGHT_SHIFT, category));
+                GLFW.GLFW_KEY_RIGHT_SHIFT, category));
         CosmicHud.register();
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenuKey.consumeClick()) {
