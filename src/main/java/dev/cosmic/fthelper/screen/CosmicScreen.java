@@ -28,7 +28,7 @@ public final class CosmicScreen extends Screen {
         else if(page==Page.ABOUT){info(g,x,y,cw(),48,"FT HELPER COSMIC","Version 0.4.0");info(g,x,y+58,cw(),48,"GAME","Minecraft Java 1.21.11");info(g,x,y+116,cw(),48,"PLATFORM","Fabric • Java 21");}
         else if(page==Page.STYLE){action(g,x,y,cw(),42,"COLOR THEME",ModuleConfig.themeName(),mx,my);action(g,x,y+51,cw(),42,"EDIT HUD LAYOUT","Right-click and drag panels",mx,my);action(g,x,y+102,cw(),42,"RESET HUD POSITIONS","Restore default layout",mx,my);action(g,x,y+153,cw(),42,"SAVE SETTINGS","Save now",mx,my);}
         else drawModules(g,x,y,mx,my);
-        g.drawString(font,"J  •  MENU",left()+14,bottom()-13,MUTED);g.drawString(font,"SETTINGS AUTO-SAVE",right()-126,bottom()-13,MUTED);
+        g.drawString(font,"RIGHT SHIFT  •  MENU",left()+14,bottom()-13,MUTED);g.drawString(font,"SETTINGS AUTO-SAVE",right()-126,bottom()-13,MUTED);
     }
     private String title(){return switch(page){case HOME->"WELCOME TO COSMIC";case HUD->"HUD MODULES";case PLAYER->"PLAYER INFO";case NETWORK->"NETWORK";case STYLE->"APPEARANCE";case ABOUT->"ABOUT THE MOD";};}
     private void drawModules(GuiGraphics g,int x,int y,int mx,int my){int n=count(),gap=8,cols=cw()>=250?2:1,w=(cw()-gap*(cols-1))/cols;for(int i=0;i<n;i++){int xx=x+(i%cols)*(w+gap),yy=y+(i/cols)*54;boolean on=enabled(i);g.fill(xx,yy,xx+w,yy+46,inside(mx,my,xx,yy,w,46)?HOVER:CARD);g.fill(xx,yy,xx+3,yy+46,on?ModuleConfig.accentColor():0xFF51465F);g.drawString(font,name(i),xx+10,yy+8,TEXT);g.drawString(font,on?"ON":"OFF",xx+10,yy+25,on?GREEN:RED);}}
