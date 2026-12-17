@@ -27,7 +27,7 @@ public final class CosmicHud {
         if(ModuleConfig.coordinates){drawChip(g,x,line,String.format(Locale.ROOT,"XYZ %.1f / %.1f / %.1f",mc.player.getX(),mc.player.getY(),mc.player.getZ()));line+=19;}
         if(ModuleConfig.armor){drawChip(g,x,line,"ARMOR "+mc.player.getArmorValue());line+=19;}
         if(ModuleConfig.totems){drawChip(g,x,line,"TOTEMS "+mc.player.getInventory().countItem(Items.TOTEM_OF_UNDYING));line+=19;}
-        if(ModuleConfig.pearl){int pct=Math.round(mc.player.getCooldowns().getCooldownPercent(Items.ENDER_PEARL,0F)*100F);drawChip(g,x,line,"PEARL "+(pct==0?"READY":pct+"%"));line+=19;}
+        if(ModuleConfig.pearl){int pct=Math.round(mc.player.getCooldowns().getCooldownPercent(Items.ENDER_PEARL.getDefaultInstance(),0F)*100F);drawChip(g,x,line,"PEARL "+(pct==0?"READY":pct+"%"));line+=19;}
         if(ModuleConfig.effects&&!mc.player.getActiveEffects().isEmpty()){var first=mc.player.getActiveEffects().iterator().next();drawChip(g,x,line,"EFFECTS "+mc.player.getActiveEffects().size()+" | "+Math.max(0,first.getDuration()/20)+"s left");}
     }
     private static void drawChip(GuiGraphics g,int x,int y,String text){int w=Math.min(190,Minecraft.getInstance().font.width(text)+14);g.fill(x,y,x+w,y+15,PANEL);g.fill(x,y,x+2,y+15,ModuleConfig.accentColor());g.drawString(Minecraft.getInstance().font,text,x+7,y+4,WHITE,false);}
