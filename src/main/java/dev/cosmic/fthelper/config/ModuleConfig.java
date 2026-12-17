@@ -26,6 +26,7 @@ public final class ModuleConfig {
     }
     public static String themeName(){ return switch(theme){case 1->"NEBULA";case 2->"ICE";default->"GALAXY";};}
     public static void nextTheme(){theme=(theme+1)%3;}
+    public static void resetHudPositions(){mainX=coordinatesX=armorX=totemsX=pearlX=effectsX=-1;mainY=7;coordinatesY=40;armorY=59;totemsY=78;pearlY=97;effectsY=116;}
     public static int accentColor(){return switch(theme){case 1->0xFFFF70C8;case 2->0xFF69DFF5;default->0xFF9B79FF;};}
     public static void load(){
         if(!Files.exists(FILE)){save();return;}
