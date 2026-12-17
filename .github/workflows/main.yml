@@ -1,4 +1,3 @@
-
 name: Build Cosmic FT Helper
 
 on:
@@ -23,7 +22,7 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.14'
+          gradle-version: '9.2.0'
 
       - name: Build Fabric Mod
         run: gradle build
@@ -33,4 +32,3 @@ jobs:
         with:
           name: Cosmic-FT-Helper
           path: build/libs/*.jar
-          
