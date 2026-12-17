@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "ft_helper_cosmic",
+  "version": "${version}",
+  "name": "FT Helper Cosmic",
+  "description": "A lightweight, cosmetic and informational helper for Minecraft Java.",
+  "authors": ["Cosmic Team"],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {"client": ["dev.cosmic.fthelper.FTHelperCosmic"]},
+  "depends": {"fabricloader": ">=0.18.1", "minecraft": "~1.21.11", "java": ">=21", "fabric-api": "*"}
+}
