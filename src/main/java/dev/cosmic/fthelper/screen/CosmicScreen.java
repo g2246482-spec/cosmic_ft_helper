@@ -1,6 +1,7 @@
 package dev.cosmic.fthelper.screen;
 
 import dev.cosmic.fthelper.config.ModuleConfig;
+import dev.cosmic.fthelper.screen.HudEditorScreen;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.gui.screens.Screen;
@@ -23,9 +24,9 @@ public final class CosmicScreen extends Screen {
         int nx=left()+8,ny=68,nw=side()-12;
         for(Page p:Page.values()){boolean selected=p==page,hover=inside(mx,my,nx,ny,nw,25);g.fill(nx,ny,nx+nw,ny+25,selected?0xFF39285B:hover?HOVER:0x99251D38);if(selected)g.fill(nx,ny,nx+3,ny+25,ModuleConfig.accentColor());g.drawString(font,p.label,nx+9,ny+9,selected?TEXT:MUTED);ny+=31;}
         int x=cx(),y=76;g.drawString(font,title(),x,58,TEXT);
-        if(page==Page.HOME){info(g,x,y,cw(),54,"COSMIC iOS EDITION","Cosmic winter interface and compact visual tools.");info(g,x,y+64,cw(),48,"ACTIVE MODULES",enabled()+" modules enabled.");info(g,x,y+122,cw(),48,"OPEN MENU","Press J in a world to open Cosmic controls.");}
+        if(page==Page.HOME){info(g,x,y,cw(),54,"COSMIC iOS EDITION","Cosmic winter interface and compact visual tools.");info(g,x,y+64,cw(),48,"ACTIVE MODULES",enabled()+" modules enabled.");info(g,x,y+122,cw(),48,"OPEN MENU","Press RIGHT SHIFT to open Cosmic controls.");}
         else if(page==Page.ABOUT){info(g,x,y,cw(),48,"FT HELPER COSMIC","Version 0.4.0");info(g,x,y+58,cw(),48,"GAME","Minecraft Java 1.21.11");info(g,x,y+116,cw(),48,"PLATFORM","Fabric • Java 21");}
-        else if(page==Page.STYLE){action(g,x,y,cw(),42,"COLOR THEME",ModuleConfig.themeName(),mx,my);action(g,x,y+51,cw(),42,"HUD POSITION","Y offset: "+ModuleConfig.hudYOffset+" px",mx,my);action(g,x,y+102,cw(),42,"RESET HUD POSITION","Back to default",mx,my);action(g,x,y+153,cw(),42,"SAVE SETTINGS","Save now",mx,my);}
+        else if(page==Page.STYLE){action(g,x,y,cw(),42,"COLOR THEME",ModuleConfig.themeName(),mx,my);action(g,x,y+51,cw(),42,"HUD POSITION","Y offset: "+ModuleConfig.hudYOffset+" px",mx,my);action(g,x,y+102,cw(),42,"RESET HUD POSITION","Back to default",mx,my);action(g,x,y+153,cw(),42,"EDIT HUD LAYOUT","Right-click and drag each panel",mx,my);}
         else drawModules(g,x,y,mx,my);
         g.drawString(font,"J  •  MENU",left()+14,bottom()-13,MUTED);g.drawString(font,"SETTINGS AUTO-SAVE",right()-126,bottom()-13,MUTED);
     }
@@ -39,7 +40,7 @@ public final class CosmicScreen extends Screen {
     private void info(GuiGraphics g,int x,int y,int w,int h,String a,String b){g.fill(x,y,x+w,y+h,CARD);g.fill(x,y,x+3,y+h,ModuleConfig.accentColor());g.drawString(font,a,x+11,y+9,TEXT);g.drawString(font,b,x+11,y+25,MUTED);}
     private void action(GuiGraphics g,int x,int y,int w,int h,String a,String b,int mx,int my){g.fill(x,y,x+w,y+h,inside(mx,my,x,y,w,h)?HOVER:CARD);g.fill(x,y,x+3,y+h,ModuleConfig.accentColor());g.drawString(font,a,x+10,y+7,TEXT);g.drawString(font,b,x+10,y+23,MUTED);}
     private boolean inside(double mx,double my,int x,int y,int w,int h){return mx>=x&&mx<x+w&&my>=y&&my<y+h;}
-    @Override public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick){double mx=event.x(),my=event.y();int button=event.button();if(button!=0)return super.mouseClicked(event,doubleClick);int nx=left()+8,ny=68,nw=side()-12;Page[] ps=Page.values();for(int i=0;i<ps.length;i++)if(inside(mx,my,nx,ny+i*31,nw,25)){page=ps[i];return true;}int x=cx(),y=76,w=cw();if(page==Page.HUD||page==Page.PLAYER||page==Page.NETWORK){int n=count(),cols=w>=250?2:1,cw=(w-8*(cols-1))/cols;for(int i=0;i<n;i++)if(inside(mx,my,x+(i%cols)*(cw+8),y+(i/cols)*54,cw,46)){toggle(i);return true;}}if(page==Page.STYLE){if(inside(mx,my,x,y,w,42))ModuleConfig.nextTheme();else if(inside(mx,my,x,y+51,w,42))ModuleConfig.hudYOffset=ModuleConfig.hudYOffset>=40?0:ModuleConfig.hudYOffset+5;else if(inside(mx,my,x,y+102,w,42))ModuleConfig.hudYOffset=0;else if(!inside(mx,my,x,y+153,w,42))return super.mouseClicked(event,doubleClick);ModuleConfig.save();return true;}return super.mouseClicked(event,doubleClick);}
+    @Override public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick){double mx=event.x(),my=event.y();int button=event.button();if(button!=0)return super.mouseClicked(event,doubleClick);int nx=left()+8,ny=68,nw=side()-12;Page[] ps=Page.values();for(int i=0;i<ps.length;i++)if(inside(mx,my,nx,ny+i*31,nw,25)){page=ps[i];return true;}int x=cx(),y=76,w=cw();if(page==Page.HUD||page==Page.PLAYER||page==Page.NETWORK){int n=count(),cols=w>=250?2:1,cw=(w-8*(cols-1))/cols;for(int i=0;i<n;i++)if(inside(mx,my,x+(i%cols)*(cw+8),y+(i/cols)*54,cw,46)){toggle(i);return true;}}if(page==Page.STYLE){if(inside(mx,my,x,y,w,42))ModuleConfig.nextTheme();else if(inside(mx,my,x,y+51,w,42))ModuleConfig.hudYOffset=ModuleConfig.hudYOffset>=40?0:ModuleConfig.hudYOffset+5;else if(inside(mx,my,x,y+102,w,42))ModuleConfig.hudYOffset=0;else if(inside(mx,my,x,y+153,w,42)){ModuleConfig.save();minecraft.setScreen(new HudEditorScreen());return true;}else return super.mouseClicked(event,doubleClick);ModuleConfig.save();return true;}return super.mouseClicked(event,doubleClick);}
     @Override public void onClose(){ModuleConfig.save();super.onClose();}
     @Override public boolean isPauseScreen(){return false;}
 }
