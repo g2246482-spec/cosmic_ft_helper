@@ -26,11 +26,13 @@ public final class FTHelperCosmic implements ClientModInitializer {
                 Identifier.fromNamespaceAndPath(MOD_ID, "main"));
         openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.ft_helper_cosmic.open_menu", InputConstants.Type.KEYSYM,
-                InputConstants.KEY_J, category));
+                InputConstants.KEY_RIGHT_SHIFT, category));
         CosmicHud.register();
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenuKey.consumeClick()) {
-                if (client.player != null && client.screen == null) client.setScreen(new CosmicScreen());
+                if (client.player != null && client.screen == null) {
+                    client.setScreen(new CosmicScreen());
+                }
             }
         });
         LOGGER.info("FT Helper Cosmic initialized.");
@@ -38,13 +40,15 @@ public final class FTHelperCosmic implements ClientModInitializer {
 
     public static void toggleMenu() {
         Minecraft client = Minecraft.getInstance();
-        if (client.player != null)
+        if (client.player != null) {
             client.setScreen(client.screen instanceof CosmicScreen ? null : new CosmicScreen());
+        }
     }
 
     public static void notify(String message) {
         Minecraft client = Minecraft.getInstance();
-        if (client.player != null)
+        if (client.player != null) {
             client.player.displayClientMessage(Component.literal("[Cosmic] " + message), true);
+        }
     }
 }
