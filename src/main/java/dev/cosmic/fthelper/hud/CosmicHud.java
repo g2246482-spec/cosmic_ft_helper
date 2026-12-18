@@ -7,9 +7,10 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Items;
 import java.util.Locale;
+import java.util.StringJoiner;
 
 public final class CosmicHud {
-    private static final int PANEL=0xDDEAF7FF, WHITE=0xFF18334D, MUTED=0xFF54718A, CYAN=0xFF159DC4;
+    private static final int PANEL=0xE9162B43, WHITE=0xFFF0F7FF, MUTED=0xFFB5CDE2, CYAN=0xFF78C9F2;
     private CosmicHud(){}
     public static void register(){HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("ft_helper_cosmic","cosmic_hud"),CosmicHud::render);}
     public static int x(int value,int fallback,int width){return value<0?fallback:Math.max(0,Math.min(width-20,value));}
@@ -36,7 +37,12 @@ public final class CosmicHud {
         if(ModuleConfig.armor)drawChip(g,armorX(width),ModuleConfig.armorY,"ARMOR "+mc.player.getArmorValue());
         if(ModuleConfig.totems)drawChip(g,totemsX(width),ModuleConfig.totemsY,"TOTEMS "+mc.player.getInventory().countItem(Items.TOTEM_OF_UNDYING));
         if(ModuleConfig.pearl){int pct=Math.round(mc.player.getCooldowns().getCooldownPercent(Items.ENDER_PEARL.getDefaultInstance(),0F)*100F);drawChip(g,pearlX(width),ModuleConfig.pearlY,"PEARL "+(pct==0?"READY":pct+"%"));}
-        if(ModuleConfig.effects&&!mc.player.getActiveEffects().isEmpty()){var first=mc.player.getActiveEffects().iterator().next();drawChip(g,effectsX(width),ModuleConfig.effectsY,"EFFECTS "+mc.player.getActiveEffects().size()+" | "+Math.max(0,first.getDuration()/20)+"s left");}
+        if(ModuleConfig.effects&&!mc.player.getActiveEffects().isEmpty()){
+            StringJoiner timers=new StringJoiner("  ");
+            mc.player.getActiveEffects().stream().limit(4).forEach(effect->timers.add(Math.max(0,effect.getDuration()/20)+"s"));
+            String label="POTIONS "+timers+(mc.player.getActiveEffects().size()>4?"  +"+(mc.player.getActiveEffects().size()-4):"");
+            drawChip(g,effectsX(width),ModuleConfig.effectsY,label);
+        }
     }
-    private static void drawChip(GuiGraphics g,int x,int y,String text){int w=Math.min(190,Minecraft.getInstance().font.width(text)+14);g.fill(x,y,x+w,y+15,PANEL);g.fill(x,y,x+2,y+15,ModuleConfig.accentColor());g.drawString(Minecraft.getInstance().font,text,x+7,y+4,WHITE,false);}
+    private static void drawChip(GuiGraphics g,int x,int y,String text){int w=Math.min(220,Minecraft.getInstance().font.width(text)+14);g.fill(x,y,x+w,y+15,PANEL);g.fill(x,y,x+2,y+15,ModuleConfig.accentColor());g.drawString(Minecraft.getInstance().font,text,x+7,y+4,WHITE,false);}
 }
