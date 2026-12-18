@@ -21,7 +21,7 @@ public final class CosmicScreen extends Screen {
         float offsetX=width*(1-GUI_SCALE)/2F, offsetY=height*(1-GUI_SCALE)/2F;
         mx=(int)((mx-offsetX)/GUI_SCALE); my=(int)((my-offsetY)/GUI_SCALE);
         g.fill(0,0,width,height,BG);
-        g.pose().pushPose(); g.pose().translate(offsetX,offsetY,0); g.pose().scale(GUI_SCALE,GUI_SCALE,1);
+        g.pose().pushMatrix(); g.pose().translate(offsetX,offsetY); g.pose().scale(GUI_SCALE,GUI_SCALE);
         for(int i=0;i<34;i++){int x=Math.floorMod(i*97+31,Math.max(1,width)),y=Math.floorMod(i*53+17,Math.max(1,height));g.fill(x,y,x+1,y+1,0x557D6CBA);}
         g.fill(left(),18,right(),bottom(),PANEL);g.fill(left(),18,right(),21,ModuleConfig.accentColor());
         g.drawString(font,"COSMIC",left()+14,30,TEXT);g.drawString(font,"VISUAL CONTROL",left()+14,43,MUTED);g.drawString(font,"FT HELPER  •  0.4.0",right()-112,34,MUTED);
@@ -33,7 +33,7 @@ public final class CosmicScreen extends Screen {
         else if(page==Page.STYLE){action(g,x,y,cw(),42,"COLOR THEME",ModuleConfig.themeName(),mx,my);action(g,x,y+51,cw(),42,"EDIT HUD LAYOUT","Right-click and drag panels",mx,my);action(g,x,y+102,cw(),42,"RESET HUD POSITIONS","Restore default layout",mx,my);action(g,x,y+153,cw(),42,"SAVE SETTINGS","Save now",mx,my);}
         else drawModules(g,x,y,mx,my);
         g.drawString(font,"RIGHT SHIFT  •  MENU",left()+14,bottom()-13,MUTED);g.drawString(font,"SETTINGS AUTO-SAVE",right()-126,bottom()-13,MUTED);
-        g.pose().popPose();
+        g.pose().popMatrix();
     }
     private String title(){return switch(page){case HOME->"WELCOME TO COSMIC";case HUD->"HUD MODULES";case PLAYER->"PLAYER INFO";case STYLE->"APPEARANCE";case ABOUT->"ABOUT THE MOD";};}
     private void drawModules(GuiGraphics g,int x,int y,int mx,int my){int n=count(),gap=8,cols=cw()>=250?2:1,w=(cw()-gap*(cols-1))/cols;for(int i=0;i<n;i++){int xx=x+(i%cols)*(w+gap),yy=y+(i/cols)*54;boolean on=enabled(i);g.fill(xx,yy,xx+w,yy+46,inside(mx,my,xx,yy,w,46)?HOVER:CARD);g.fill(xx,yy,xx+3,yy+46,on?ModuleConfig.accentColor():0xFFB8C9D8);g.drawString(font,name(i),xx+10,yy+8,TEXT);g.drawString(font,on?"ON":"OFF",xx+10,yy+25,on?GREEN:RED);}}
