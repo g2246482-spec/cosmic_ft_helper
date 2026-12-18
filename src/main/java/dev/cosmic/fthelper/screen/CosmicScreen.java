@@ -26,7 +26,7 @@ public final class CosmicScreen extends Screen {
         g.fill(left(),18,right(),bottom(),PANEL);g.fill(left(),18,right(),21,ModuleConfig.accentColor());
         g.drawString(font,"COSMIC",left()+14,30,TEXT);g.drawString(font,"VISUAL CONTROL",left()+14,43,MUTED);g.drawString(font,"FT HELPER  •  0.4.0",right()-112,34,MUTED);
         int nx=left()+8,ny=68,nw=side()-12;
-        for(Page p:Page.values()){boolean selected=p==page,hover=inside(mx,my,nx,ny,nw,25);g.fill(nx,ny,nx+nw,ny+25,selected?0xFF39285B:hover?HOVER:0x99251D38);if(selected)g.fill(nx,ny,nx+3,ny+25,ModuleConfig.accentColor());g.drawString(font,p.label,nx+9,ny+9,selected?TEXT:MUTED);ny+=31;}
+        for(Page p:Page.values()){boolean selected=p==page,hover=inside(mx,my,nx,ny,nw,25);g.fill(nx,ny,nx+nw,ny+25,selected?0xFFB9E7FA:hover?HOVER:0xDDEAF6FF);if(selected)g.fill(nx,ny,nx+3,ny+25,ModuleConfig.accentColor());g.drawString(font,p.label,nx+9,ny+9,selected?0xFF174B70:MUTED);ny+=31;}
         int x=cx(),y=76;g.drawString(font,title(),x,58,TEXT);
         if(page==Page.HOME){info(g,x,y,cw(),54,"COSMIC iOS EDITION","Cosmic winter interface and compact visual tools.");info(g,x,y+64,cw(),48,"ACTIVE MODULES",enabled()+" modules enabled.");info(g,x,y+122,cw(),48,"OPEN MENU","Press RIGHT SHIFT to open Cosmic controls.");}
         else if(page==Page.ABOUT){info(g,x,y,cw(),48,"FT HELPER COSMIC","Version 0.4.0");info(g,x,y+58,cw(),48,"GAME","Minecraft Java 1.21.11");info(g,x,y+116,cw(),48,"PLATFORM","Fabric • Java 21");}
@@ -36,7 +36,7 @@ public final class CosmicScreen extends Screen {
         g.pose().popPose();
     }
     private String title(){return switch(page){case HOME->"WELCOME TO COSMIC";case HUD->"HUD MODULES";case PLAYER->"PLAYER INFO";case STYLE->"APPEARANCE";case ABOUT->"ABOUT THE MOD";};}
-    private void drawModules(GuiGraphics g,int x,int y,int mx,int my){int n=count(),gap=8,cols=cw()>=250?2:1,w=(cw()-gap*(cols-1))/cols;for(int i=0;i<n;i++){int xx=x+(i%cols)*(w+gap),yy=y+(i/cols)*54;boolean on=enabled(i);g.fill(xx,yy,xx+w,yy+46,inside(mx,my,xx,yy,w,46)?HOVER:CARD);g.fill(xx,yy,xx+3,yy+46,on?ModuleConfig.accentColor():0xFF51465F);g.drawString(font,name(i),xx+10,yy+8,TEXT);g.drawString(font,on?"ON":"OFF",xx+10,yy+25,on?GREEN:RED);}}
+    private void drawModules(GuiGraphics g,int x,int y,int mx,int my){int n=count(),gap=8,cols=cw()>=250?2:1,w=(cw()-gap*(cols-1))/cols;for(int i=0;i<n;i++){int xx=x+(i%cols)*(w+gap),yy=y+(i/cols)*54;boolean on=enabled(i);g.fill(xx,yy,xx+w,yy+46,inside(mx,my,xx,yy,w,46)?HOVER:CARD);g.fill(xx,yy,xx+3,yy+46,on?ModuleConfig.accentColor():0xFFB8C9D8);g.drawString(font,name(i),xx+10,yy+8,TEXT);g.drawString(font,on?"ON":"OFF",xx+10,yy+25,on?GREEN:RED);}}
     private int count(){return switch(page){case HUD->4;case PLAYER->3;default->0;};}
     private String name(int i){return switch(page){case HUD->new String[]{"Cosmic HUD","Armor Status","Potion Timer","Ping Display"}[i];case PLAYER->new String[]{"Totem Counter","Pearl Cooldown","Coordinates"}[i];default->"";};}
     private boolean enabled(int i){return switch(page){case HUD->i==0?ModuleConfig.hud:i==1?ModuleConfig.armor:i==2?ModuleConfig.effects:ModuleConfig.ping;case PLAYER->i==0?ModuleConfig.totems:i==1?ModuleConfig.pearl:ModuleConfig.coordinates;default->false;};}
