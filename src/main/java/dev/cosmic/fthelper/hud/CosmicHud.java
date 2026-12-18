@@ -9,7 +9,7 @@ import net.minecraft.world.item.Items;
 import java.util.Locale;
 
 public final class CosmicHud {
-    private static final int PANEL=0xD9101028, WHITE=0xFFF1EEFF, MUTED=0xFFB9B0D8, CYAN=0xFF65DDF2;
+    private static final int PANEL=0xDDEAF7FF, WHITE=0xFF18334D, MUTED=0xFF54718A, CYAN=0xFF159DC4;
     private CosmicHud(){}
     public static void register(){HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("ft_helper_cosmic","cosmic_hud"),CosmicHud::render);}
     public static int x(int value,int fallback,int width){return value<0?fallback:Math.max(0,Math.min(width-20,value));}
